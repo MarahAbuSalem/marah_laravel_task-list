@@ -1,7 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,33 +29,19 @@ Route::post('/about',function(){
     return view('about',compact('name','departments'));
 });
 
-Route::get('/tasks',function(){
-    $tasks = DB::table('tasks')->get();
-    return view('tasks' , compact('tasks'));
+
+Route::get('/tasks', [TaskController::class, 'index']);
+Route::post('/create', [TaskController::class, 'create']);
+Route::post('delete/{id}', [TaskController::class, 'destroy']);
+Route::post('/edit/{id}', [TaskController::class, 'edit']);
+Route::post('/update', [TaskController::class, 'update']);
+
+Route::get('/users', [UserController::class, 'index']);
+Route::post('/create-user', [UserController::class, 'create']);
+Route::post('/delete-user/{id}', [UserController::class, 'destroy']);
+Route::post('/edit-user/{id}', [UserController::class, 'edit']);
+Route::post('/update-user', [UserController::class, 'update']);
+
+Route::get('/app',function(){
+    return view('layout.app');
 });
-
-Route::post('/create', function(){
-    $task_name = $_POST['name'];
-    DB::table('tasks')-> insert(['name' => $task_name]);
-    return redirect()->back();
-});
-
-Route::post('delete/{id}',function($id){
-    DB::table("tasks")->where('id',$id)->delete();
-    return redirect()->back();
-});
-
-Route::post('/edit/{id}' , function($id)  {
-    $task = DB::table('tasks') -> where('id',$id)->first();
-    $tasks = DB::table('tasks')->get();
-    return view('tasks',compact('task','tasks'));
-
-});
-
-Route::post('/update', function(){
-    $id = $_POST['id'];
-    $task = DB::table('tasks') -> where('id','=', $id) -> update(['name' => $_POST['name']]);
-    return redirect('/tasks');
-});
-
-
