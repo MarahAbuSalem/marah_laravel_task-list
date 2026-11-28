@@ -16,11 +16,11 @@
                         <input type="hidden" name="id" value="{{ $user -> id }}">
                         <div class="mb-3">
                             <label for="user-name" class="form-label">Name</label>
-                            <input type="text" name="name" id="user-name" class="form-control" value="{{ $user -> name }}">
+                            <input type="text" name="name" id="user-name" class="form-control" value="{{ old('name', $user -> name) }}">
                         </div>
                         <div class="mb-3">
                             <label for="user-email" class="form-label">Email</label>
-                            <input type="text" name="email" id="user-email" class="form-control" value="{{ $user -> email }}">
+                            <input type="text" name="email" id="user-email" class="form-control" value="{{ old('email', $user -> email) }}">
                         </div>
                         <div class="mb-3">
                             <label for="user-password" class="form-label">Password</label>
@@ -48,9 +48,12 @@
                             <label for="user-email" class="form-label">Email</label>
                             <input type="text" name="email" id="user-email" class="form-control" value="">
                         </div>
+                        @error('email')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                         <div class="mb-3">
                             <label for="user-password" class="form-label">Password</label>
-                            <input type="password" name="password" id="user-password" class="form-control" value="">
+                            <input type="password" name="password" id="user-password" class="form-control @error('password') is-invalid @enderror" value="">
                         </div>
                         <div>
                             <button type="submit" class="btn btn-primary">

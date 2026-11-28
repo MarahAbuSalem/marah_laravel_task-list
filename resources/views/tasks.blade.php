@@ -1,4 +1,4 @@
-@extends('layout.app');
+@extends('layout.app')
 
 @section('content')
 
@@ -18,9 +18,8 @@
                         <!-- Task Name -->
                         <div class="mb-3">
                             <label for="task-name" class="form-label">Task</label>
-                            <input type="text" name="name" id="task-name" class="form-control" value="{{ $task -> name }}">
+                            <input type="text" name="name" id="task-name" class="form-control" value="{{ old('name', $task -> name) }}">
                         </div>
-
                         <!-- Update Task Button -->
                         <div>
                             <button type="submit" class="btn btn-primary">
@@ -28,6 +27,7 @@
                             </button>
                         </div>
                     </form>
+
                 </div>
                 @else
                 <div class="card-header">
@@ -35,7 +35,7 @@
                 </div>
                 <div class="card-body">
                     <!-- New Task Form -->
-                    <form action="create" method="POST">
+                    <form action="{{ url('/create') }}" method="POST">
                         @csrf
                         <!-- Task Name -->
                         <div class="mb-3">
@@ -50,6 +50,15 @@
                             </button>
                         </div>
                     </form>
+                    {{--  @if ($errors -> any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif  --}}
                 </div>
                 @endif
             </div>
@@ -85,13 +94,12 @@
                                         </button>
                                     </form>
                                 </td>
-                            @endforeach
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
